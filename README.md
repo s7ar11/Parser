@@ -1,18 +1,26 @@
-# Как использовать
-1.После установки ввести в терменал
+# Link Finder (Micro parser)
 
-`pyton путь/к/файлу/Micro_parser.py`
+A one-file script that scans a range of pages of a site and reports every page where a link to a target domain appears.
 
-2.После запуска ввести ссылку для парсинга, к примеру:
+## How it works
 
-`https://test.com/test/pg`
+- `base_url` and `search_link` are set at the top of `Micro_parser.py`
+- The script iterates pages 1–2000, parses `<a>` tags and appends matches to `matching_links.txt`
+- Each match is written as `page_url>>found_link`, so you can see where the link lives
 
-3.Далее ввести ссылку которую необходимо найти:
+## Usage
 
-`https://test.com/test` или `https://test.com/test/test`
+1. Open `Micro_parser.py` and set `base_url` (URL template with `{}`) and `search_link`
+2. Run it:
 
-4.Ввести начальную страницу сайта и конечную:
+```bash
+python Micro_parser.py
+```
 
-`1` и `2000`
+3. Results are appended to `matching_links.txt`
 
-Далее парсер сохронит файл в котором будет указанна страница на которой будет найденеа ссылка
+## Notes
+
+- Early one-off script: parameters are hardcoded and edited by hand
+- 5-second delay between pages to stay polite to the target site
+- Built to track where a given domain is mentioned across a paginated site
